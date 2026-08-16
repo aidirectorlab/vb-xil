@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Star Shooting — Arena Survival Shooter</title>
-<meta name="description" content="Star Shooting is a free browser arena-survival shooter. Pick one of 8 pilots, each with their own blaster, speed and ultimate, and hold out as the waves get meaner. Two-player online co-op via a share link.">
+<meta name="description" content="Star Shooting is a free browser arena-survival shooter. Pick one of 8 pilots, each with their own blaster, speed and ultimate, and hold out as the waves get meaner.">
 <meta name="theme-color" content="#211D33">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <!-- social preview -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Star Shooting — Arena Survival Shooter">
-<meta property="og:description" content="Pick one of 8 pilots and survive the arena. Free, in your browser, with online co-op.">
+<meta property="og:description" content="Pick one of 8 pilots and survive the arena. Free, in your browser.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@
   .charcard .cult{font-size:11px; font-weight:700; color:var(--gold); margin-top:3px;}
 
   .howto{color:var(--muted); font-size:13.5px; text-align:center; max-width:640px; margin:10px auto 0;}
-  .howto kbd{background:var(--card); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 6px;
+  kbd{background:var(--card); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 6px;
     font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--ink);}
 
   /* about section under the game */
@@ -114,7 +114,7 @@
 
 <header>
   <div class="title"><span class="bolt">⚡</span> STAR SHOOTING</div>
-  <div class="sub">Arena survival shooter · 8 pilots · online co-op</div>
+  <div class="sub">Arena survival shooter · 8 pilots</div>
   <div class="toolbar">
     <button class="btn small ghost" id="musicbtn" onclick="toggleMusic()">🎵 Music: Off</button>
   </div>
@@ -133,20 +133,6 @@
       <button class="btn teal" style="font-size:19px; padding:12px 24px;" onclick="shFullscreen(true)">⛶ Play fullscreen</button>
     </p>
     <p class="howto">Move: <kbd>WASD</kbd> / arrows / buttons · Aim with your mouse — hold the button to fire (on touch: press and drag on the arena) · Ultimate: <kbd>Space</kbd> or the ULT button · Don't let anything touch you!</p>
-    <div id="sh-net" style="max-width:520px; margin:16px auto 0; background:#2A2540; border:1px solid #3A3454; border-radius:14px; padding:14px 16px;">
-      <div style="font-family:'Baloo 2'; font-weight:800; color:#fff; font-size:16px;">👥 Co-op — play with a friend</div>
-      <div id="sh-netmsg" style="font-size:13px; color:#9C95B8; margin:4px 0 10px;">Create a room, send the link to a friend, and survive together. One of you goes down, the other can revive them.</div>
-      <div id="sh-netbtns" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button class="btn small teal" onclick="shHost()">🔗 Create room</button>
-        <span style="color:#6E6580; font-size:12px;">or</span>
-        <input id="sh-code" placeholder="room code" style="width:130px; background:#211D33; border:1px solid #3A3454; color:#E8E4F2; border-radius:8px; padding:7px 10px; font-size:13px; font-family:ui-monospace,Menlo,monospace;">
-        <button class="btn small" onclick="shJoinCode()">🚀 Join</button>
-      </div>
-      <div id="sh-linkbox" class="hidden" style="margin-top:10px; display:flex; gap:6px;">
-        <input id="sh-link" readonly style="flex:1; background:#211D33; border:1px solid #3A3454; color:#E8E4F2; border-radius:8px; padding:7px 10px; font-size:12px; font-family:ui-monospace,Menlo,monospace;">
-        <button class="btn small" onclick="shCopyLink()" id="sh-copybtn">Copy</button>
-      </div>
-    </div>
     <div id="sh-ranks" style="max-width:420px; margin:18px auto 6px;"></div>
   </div>
 
@@ -166,10 +152,6 @@
         <div style="flex:1; background:#3b3454; border-radius:99px; height:12px; overflow:hidden;"><div id="sh-hp" style="height:100%; width:100%; background:#7CE07C; transition:width .2s;"></div></div>
         <span style="font-family:'Baloo 2'; font-weight:700; font-size:13px;">ULT</span>
         <div style="flex:1; background:#3b3454; border-radius:99px; height:12px; overflow:hidden;"><div id="sh-ultfill" style="height:100%; width:0%; background:linear-gradient(90deg,#F4A825,#E85D4A);"></div></div>
-        <span id="sh-mate" style="display:none; align-items:center; gap:6px; flex:1;">
-          <span id="sh-matename" style="font-family:'Baloo 2'; font-weight:700; font-size:12px; color:#8FB7E8; white-space:nowrap;">mate</span>
-          <span style="flex:1; background:#3b3454; border-radius:99px; height:12px; overflow:hidden; display:block;"><span id="sh-matehp" style="display:block; height:100%; width:100%; background:#8FB7E8;"></span></span>
-        </span>
       </div>
       <canvas id="sh-canvas" width="640" height="420" style="width:100%; max-width:640px; border:3px solid #3A3454; border-radius:14px; background:#8FBF74; touch-action:none;"></canvas>
       <div style="margin-top:10px; display:flex; justify-content:center; gap:8px; align-items:center;" id="sh-touch">
@@ -195,8 +177,6 @@
       <li>Grab <b>supplies</b>: medkits heal, bombs clear the screen, stars give you a temporary weapon upgrade.</li>
       <li>Survive. Chargers telegraph before they dash — that red ring is your cue to move.</li>
     </ul>
-    <h2 style="margin-top:18px;">Co-op</h2>
-    <p>Press <b>Create room</b>, send the link to a friend, and you play the same arena together. If one of you goes down, the other can stand close to revive them. Connections are peer-to-peer, so there is no server and no account — but the page has to be served over <b>https</b> for the link to work.</p>
     <footer>⚡ Star Shooting — plays entirely in your browser. Scores are saved on your device.</footer>
   </div>
 
@@ -284,9 +264,6 @@ document.addEventListener("click", (e)=>{
 
 // ---------- Star Shooting — arena survival shooter ----------
 const SH = {W:2000, H:1400, VW:640, VH:420, running:false, raf:null, sel:0, players:[], p2:null};
-// online co-op state (PeerJS peer-to-peer — no game server needed)
-var NET = {active:false, role:null, peer:null, conn:null, roomId:"", mateSel:7,
-           ultPulse:false, lastSend:0, pendingRoom:null, status:""};
 
 // 8 pilots: 5 female, 3 male — each with own blaster, speed, and ultimate
 const SH_CHARS = [
@@ -311,29 +288,23 @@ const SH_CHARS = [
 function shMakePlayer(sel, x, y){
   return {x, y, hp:100, r:14, face:0, aim:0, moving:false, sel,
           shield:0, dash:0, rapid:0, orbit:0, inv:0,
-          charge:0, lastShot:0, mouseDown:false, keys:{}, down:false, rev:0};
+          charge:0, lastShot:0, mouseDown:false, keys:{}};
 }
 function shInit(){
-  // in co-op, p1 is always the host's pilot and p2 the guest's — on both screens
-  const mySel = SH.sel, mateSel = NET.mateSel;
-  const p1Sel = (NET.role==="guest") ? mateSel : mySel;
-  const p2Sel = (NET.role==="guest") ? mySel : mateSel;
-  SH.p = shMakePlayer(p1Sel, SH.W/2 - (NET.active?40:0), SH.H/2);
-  SH.p2 = NET.active ? shMakePlayer(p2Sel, SH.W/2 + 40, SH.H/2) : null;
-  SH.players = SH.p2 ? [SH.p, SH.p2] : [SH.p];
+  SH.p = shMakePlayer(SH.sel, SH.W/2, SH.H/2);
+  SH.players = [SH.p];
   SH.cam = {x:SH.W/2-SH.VW/2, y:SH.H/2-SH.VH/2};
-  SH.keys = (NET.role==="guest" && SH.p2) ? (SH.p2.keys = {}) : SH.p.keys;
+  SH.keys = SH.p.keys;
   SH.mouse = {sx:SH.VW/2+80, sy:SH.VH/2, down:false};
   SH.bullets = []; SH.ebullets = []; SH.enemies = []; SH.supplies = [];
   SH.parts = []; SH.floats = []; SH.rings = [];
   SH.score = 0; SH.kills = 0; SH.charge = 0; SH.upg = 0;
   SH.t0 = performance.now(); SH.lastShot = 0; SH.lastSpawn = 0; SH.lastSupply = 0; SH.lastBonus = 0;
   SH.shake = 0; SH.over = false;
-  SH.shotOnce = false; SH.ultUsedOnce = false; SH.seen = {}; SH.time = 0; SH.runT = 0;
+  SH.touchHint = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  SH.shotOnce = false; SH.movedOnce = false; SH.ultUsedOnce = false; SH.seen = {}; SH.time = 0; SH.runT = 0;
   shGenWalls();
 }
-function shLocal(){ return (NET.role==="guest" && SH.p2) ? SH.p2 : SH.p; }
-function shMate(){ return (NET.role==="guest") ? SH.p : SH.p2; }
 function shGenWalls(){
   SH.walls = [];
   let tries = 0;
@@ -430,7 +401,6 @@ function shNearestEnemy(range){
 }
 function shFire(now, pl){
   pl = pl || SH.p;
-  if(pl.down) return;
   const ch = SH_CHARS[pl.sel];
   const rate = ch.rate / (SH.upg>now?1.7:1) / (pl.rapid>0?3:1);
   if(!pl.mouseDown) return;
@@ -480,11 +450,7 @@ function shHurt(pl, dmg, shake){
   blip(200,0.15,0.08,"sawtooth");
   if(pl.hp <= 0){
     pl.hp = 0;
-    if(SH.p2){                       // co-op: you go down, teammate can revive you
-      pl.down = true; pl.rev = 0; pl.inv = 40;
-      SH.floats.push({x:pl.x,y:pl.y-34,txt:"DOWN! revive me!",color:"#F4A825",life:1});
-      if(SH.players.every(q=>q.down)) shDie();
-    } else shDie();
+    shDie();
   }
 }
 function shDie(){
@@ -498,9 +464,8 @@ function shDie(){
   ST.ranks = ranks; save();
 }
 function shUlt(pl){
-  pl = pl || shLocal();
-  if(NET.role==="guest" && pl===SH.p2){ NET.ultPulse = true; return; }
-  if(pl.charge < 100 || SH.over || pl.down) return;
+  pl = pl || SH.p;
+  if(pl.charge < 100 || SH.over) return;
   const ch = SH_CHARS[pl.sel];
   pl.charge = 0; if(pl===SH.p) SH.ultUsedOnce = true;
   const now = performance.now();
@@ -749,32 +714,24 @@ function shLoop(now){
   if(!c){ shStop(); return; }
   const g = c.getContext("2d");
   const t = (now - SH.t0)/1000;          // animation clock
-  if(!SH.over && NET.role !== "guest") SH.runT = t;   // survival clock — stops when you die
+  if(!SH.over) SH.runT = t;   // survival clock — stops when you die
   SH.time = SH.runT;
   const ch = SH_CHARS[SH.sel];
 
-  if(NET.role==="guest"){
-    // the host runs the world; we send input and draw what arrives
-    shSendInput(now);
-    const me = SH.p2 || SH.p;
-    SH.cam.x += (Math.max(0,Math.min(SH.W-SH.VW, me.x-SH.VW/2)) - SH.cam.x)*0.18;
-    SH.cam.y += (Math.max(0,Math.min(SH.H-SH.VH, me.y-SH.VH/2)) - SH.cam.y)*0.18;
-    if(SH.mouse.down) SH.shotOnce = true;
-  }
-  if(!SH.over && NET.role!=="guest"){
-    // local player aims with the mouse; co-op mate's aim arrives over the network
-    { const lp = shLocal();
+  if(!SH.over){
+    // aim follows the mouse
+    { const lp = SH.p;
       lp.aim = Math.atan2(SH.mouse.sy + SH.cam.y - lp.y, SH.mouse.sx + SH.cam.x - lp.x);
       lp.mouseDown = SH.mouse.down; }
 
-    // ----- update every player (solo = 1, co-op = 2) -----
     SH.players.forEach(pl=>{
       const pch = SH_CHARS[pl.sel];
       let dx = (pl.keys.right?1:0)-(pl.keys.left?1:0);
       let dy = (pl.keys.down?1:0)-(pl.keys.up?1:0);
       if(dx&&dy){ dx*=0.707; dy*=0.707; }
-      const spd = pch.speed * (pl.dash>0?2.2:1) * (pl.down?0.35:1);
+      const spd = pch.speed * (pl.dash>0?2.2:1);
       pl.moving = !!(dx||dy);
+      if(pl.moving) SH.movedOnce = true;
       if(pl.moving) pl.face = Math.atan2(dy,dx);
       shMove(pl, dx*spd, dy*spd);
       if(pl.dash>0){ pl.dash--; SH.enemies.forEach(e=>{ if(Math.hypot(e.x-pl.x,e.y-pl.y)<e.r+18) shDamage(e,3); }); }
@@ -793,26 +750,8 @@ function shLoop(now){
       shFire(now, pl);
     });
 
-    // ----- co-op: revive a downed teammate by standing close -----
-    if(SH.p2){
-      SH.players.forEach(pl=>{
-        if(!pl.down) return;
-        const mate = SH.players.find(q=>q!==pl && !q.down);
-        if(mate && Math.hypot(mate.x-pl.x, mate.y-pl.y) < 52){
-          pl.rev += 1.4;
-          if(Math.random()<0.35) SH.parts.push({x:pl.x+(Math.random()-0.5)*26,y:pl.y-10,vx:0,vy:-0.8,life:1,color:"#7CE07C",size:3});
-          if(pl.rev >= 100){
-            pl.down = false; pl.rev = 0; pl.hp = 50; pl.inv = 90;
-            SH.floats.push({x:pl.x,y:pl.y-26,txt:"REVIVED!",color:"#2A9D8F",life:1});
-            SH.rings.push({x:pl.x,y:pl.y,r:8,max:90,color:"#7CE07C",life:1});
-            blip(900,0.25,0.07,"sine");
-          }
-        } else pl.rev = Math.max(0, pl.rev-0.5);
-      });
-    }
-
     // camera follows the player at this screen
-    const lp = shLocal();
+    const lp = SH.p;
     SH.cam.x += (Math.max(0,Math.min(SH.W-SH.VW, lp.x-SH.VW/2)) - SH.cam.x)*0.12;
     SH.cam.y += (Math.max(0,Math.min(SH.H-SH.VH, lp.y-SH.VH/2)) - SH.cam.y)*0.12;
 
@@ -859,7 +798,7 @@ function shLoop(now){
       if(e.frozen>0){ e.frozen--; return; }
       // hunt the closest player who is still standing
       let tgt = null, td = 1e9;
-      SH.players.forEach(q=>{ const d = Math.hypot(q.x-e.x,q.y-e.y) + (q.down?600:0); if(d<td){ td=d; tgt=q; } });
+      SH.players.forEach(q=>{ const d = Math.hypot(q.x-e.x,q.y-e.y); if(d<td){ td=d; tgt=q; } });
       if(!tgt) tgt = SH.p;
       const a = Math.atan2(tgt.y-e.y, tgt.x-e.x);
 
@@ -899,7 +838,7 @@ function shLoop(now){
       }
       // touch damage — any player
       SH.players.forEach(q=>{
-        if(q.down || q.inv>0 || q.shield>0) return;
+        if(q.inv>0 || q.shield>0) return;
         if(Math.hypot(e.x-q.x,e.y-q.y) < e.r+q.r-2) shHurt(q, e.dmg, 12);
       });
     });
@@ -909,7 +848,7 @@ function shLoop(now){
       b.x+=b.vx; b.y+=b.vy; b.life--;
       if(shWallAt(b.x,b.y,3)) b.life=0;
       SH.players.forEach(q=>{
-        if(b.life<=0 || q.down || q.inv>0 || q.shield>0) return;
+        if(b.life<=0 || q.inv>0 || q.shield>0) return;
         if(Math.hypot(b.x-q.x,b.y-q.y) < q.r+3){ shHurt(q, b.dmg, 8); b.life=0; }
       });
     });
@@ -917,7 +856,7 @@ function shLoop(now){
 
     // supplies pickup
     SH.supplies = SH.supplies.filter(s=>{
-      const taker = SH.players.find(q=>!q.down && Math.hypot(s.x-q.x,s.y-q.y) < 24);
+      const taker = SH.players.find(q=>Math.hypot(s.x-q.x,s.y-q.y) < 24);
       if(taker){
         SH.score += 25; SH.players.forEach(q=>{ q.charge = Math.min(100, q.charge+4); });
         if(s.kind==="med"){ taker.hp = Math.min(100, taker.hp+30); SH.floats.push({x:s.x,y:s.y-14,txt:"+30 HP",color:"#2A9D8F",life:1}); blip(760,0.12,0.06,"sine"); }
@@ -930,8 +869,6 @@ function shLoop(now){
       return true;
     });
   }
-
-  if(NET.role==="host") shSendSnap(now);
 
   // particles / floats / rings
   SH.parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.life-=0.03; });
@@ -1007,24 +944,8 @@ function shLoop(now){
   // players
   SH.players.forEach(pl=>{
     const px = pl.x-SH.cam.x, py = pl.y-SH.cam.y;
-    if(pl.down){
-      // downed: slumped, flashing, with a revive progress ring
-      g.save(); g.translate(px,py); g.rotate(1.35);
-      shDrawChar(g, pl.sel, 0, 0, 1.0, 0, false, t, {});
-      g.restore();
-      g.strokeStyle="rgba(244,168,37,.9)"; g.lineWidth=3;
-      g.beginPath(); g.arc(px, py-2, 22, -Math.PI/2, -Math.PI/2 + 6.28*(pl.rev/100)); g.stroke();
-      g.fillStyle="#F4A825"; g.font="bold 11px 'Baloo 2', sans-serif"; g.textAlign="center";
-      g.fillText(pl===shLocal()?"HELP!":"REVIVE ME", px, py-30);
-      return;
-    }
     if(pl.inv>0 && Math.floor(pl.inv/5)%2===0 && !SH.over) return;
     shDrawChar(g, pl.sel, px, py, 1.15, pl.aim, pl.moving, t, {shield:pl.shield>0});
-    if(SH.p2){ // small tag so you can tell who you are
-      g.fillStyle = pl===shLocal() ? "#2A9D8F" : "#8FB7E8";
-      g.font="bold 10px 'Baloo 2', sans-serif"; g.textAlign="center";
-      g.fillText(pl===shLocal()?"YOU":SH_CHARS[pl.sel].name, px, py-30);
-    }
   });
   // rings, particles, floats
   SH.rings.forEach(r=>{
@@ -1040,8 +961,31 @@ function shLoop(now){
   g.globalAlpha = 1;
   // onboarding hints (visual, minimal words)
   if(!SH.over){
-    if(!SH.shotOnce){
-      // pulsing mouse icon at the crosshair: hold to shoot
+    if(!SH.movedOnce){
+      // step 1: pulsing WASD cluster over the pilot — learn to move before anything else
+      const px = SH.p.x-SH.cam.x, py = SH.p.y-SH.cam.y - 80 - Math.abs(Math.sin(t*4))*5;
+      const touch = SH.touchHint;
+      g.save(); g.translate(px,py);
+      g.globalAlpha = 0.8 + 0.2*Math.sin(t*6);
+      const lit = Math.floor(t*2.2)%4;   // the highlight walks the cluster: press these
+      const cap = (kx,ky,label,on)=>{
+        g.fillStyle = on ? "#F4A825" : "#FFFDF8"; g.strokeStyle = "#2B2340"; g.lineWidth = 2;
+        rr(g,kx-11,ky-11,22,22,6); g.fill(); g.stroke();
+        g.fillStyle = "#2B2340"; g.font = "bold 13px 'Baloo 2', sans-serif";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(label, kx, ky+1);
+      };
+      cap(  0,-13, touch?"▲":"W", lit===0);
+      cap(-25, 13, touch?"◀":"A", lit===1);
+      cap(  0, 13, touch?"▼":"S", lit===2);
+      cap( 25, 13, touch?"▶":"D", lit===3);
+      g.fillStyle = "#2B2340"; g.font = "bold 12px 'Baloo 2', sans-serif";
+      g.textAlign = "center"; g.textBaseline = "alphabetic";
+      g.fillText(touch ? "TAP TO MOVE" : "MOVE", 0, 40);
+      g.restore(); g.globalAlpha = 1;
+    }
+    else if(!SH.shotOnce){
+      // step 2: pulsing mouse icon at the crosshair — hold to shoot
       const hx = SH.mouse.sx, hy = SH.mouse.sy - 46 - Math.abs(Math.sin(t*4))*6;
       g.save(); g.translate(hx,hy);
       g.globalAlpha = 0.75 + 0.25*Math.sin(t*6);
@@ -1054,7 +998,7 @@ function shLoop(now){
       g.fillText("HOLD TO SHOOT", 0, 26);
       g.restore(); g.globalAlpha = 1;
     }
-    if(shLocal().charge >= 100 && !SH.ultUsedOnce){
+    if(SH.p.charge >= 100 && !SH.ultUsedOnce){
       // pulsing SPACE keycap: your first ultimate is ready!
       const ky = SH.VH - 56 - Math.abs(Math.sin(t*5))*5;
       g.save(); g.translate(SH.VW/2, ky);
@@ -1075,7 +1019,7 @@ function shLoop(now){
     g.strokeStyle="#F4A825"; g.lineWidth=4; rr(g,110,110,420,200,20); g.stroke();
     g.textAlign="center"; g.textBaseline="middle";
     g.fillStyle="#E85D4A"; g.font="bold 28px 'Baloo 2', sans-serif";
-    g.fillText(SH.p2 ? "Squad wiped out!" : SH_CHARS[SH.sel].name+" is down!", 320, 150);
+    g.fillText(SH_CHARS[SH.sel].name+" is down!", 320, 150);
     g.fillStyle="#2B2340"; g.font="18px 'Nunito', sans-serif";
     g.fillText("Score: "+SH.score+"   ·   Survived "+Math.floor(SH.runT||0)+"s   ·   "+SH.kills+" defeated", 320, 190);
     g.fillStyle="#6E6580"; g.font="15px 'Nunito', sans-serif";
@@ -1090,18 +1034,8 @@ function shLoop(now){
         tmv = document.getElementById("sh-time"), ub = document.getElementById("sh-ultfill"),
         ubtn = document.getElementById("sh-ultbtn"), upg = document.getElementById("sh-upg"),
         bstv = document.getElementById("sh-bestv");
-  const lp = shLocal(), mt = shMate();
-  if(hp){ hp.style.width = lp.hp+"%"; hp.style.background = lp.down?"#6E6580":(lp.hp<35?"var(--coral)":"#7CE07C"); }
-  const m2 = document.getElementById("sh-mate");
-  if(m2){
-    m2.style.display = SH.p2 ? "flex" : "none";
-    if(SH.p2){
-      const bar = document.getElementById("sh-matehp");
-      if(bar){ bar.style.width = mt.hp+"%"; bar.style.background = mt.down?"#6E6580":"#8FB7E8"; }
-      const lbl = document.getElementById("sh-matename");
-      if(lbl) lbl.textContent = SH_CHARS[mt.sel].name + (mt.down?" (down!)":"");
-    }
-  }
+  const lp = SH.p;
+  if(hp){ hp.style.width = lp.hp+"%"; hp.style.background = lp.hp<35 ? "var(--coral)" : "#7CE07C"; }
   if(sc) sc.textContent = SH.score;
   if(tmv) tmv.textContent = Math.floor(SH.runT||0)+"s";
   if(ub) ub.style.width = lp.charge+"%";
@@ -1113,249 +1047,6 @@ function shLoop(now){
 
   SH.raf = requestAnimationFrame(shLoop);
 }
-
-// ===== online co-op over PeerJS =====
-const GUNK = ["twin","bow","smg","boom","rail","shot","rocket","laser"];
-const ETY  = ["blob","runner","spitter","tank","charger","warden"];
-const SUPK = ["med","nuke","star"];
-
-function shNetMsg(html, color){
-  const el = document.getElementById("sh-netmsg");
-  if(el){ el.innerHTML = html; el.style.color = color || "#9C95B8"; }
-}
-function shLoadPeer(cb){
-  if(window.Peer) return cb();
-  shNetMsg("⏳ Loading multiplayer…");
-  const sc = document.createElement("script");
-  sc.src = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
-  sc.onload = ()=>cb();
-  sc.onerror = ()=>shNetMsg("❌ Couldn't load the multiplayer library — check your internet connection.", "#E85D4A");
-  document.head.appendChild(sc);
-}
-// STUN finds your public address; TURN relays traffic when routers refuse to connect directly.
-const SH_ICE = {
-  iceServers: [
-    {urls:"stun:stun.l.google.com:19302"},
-    {urls:"stun:global.stun.twilio.com:3478"},
-    {urls:"turn:openrelay.metered.ca:80",  username:"openrelayproject", credential:"openrelayproject"},
-    {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"},
-    {urls:"turn:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject"}
-  ]
-};
-function shPeerOpts(id){
-  const o = {config: SH_ICE, debug: 0};
-  return id ? [id, o] : [o];
-}
-function shRoomCode(){
-  const abc = "abcdefghjkmnpqrstuvwxyz23456789";
-  let r = "sq"; for(let i=0;i<6;i++) r += abc[Math.floor(Math.random()*abc.length)];
-  return r;
-}
-function shErrText(e){
-  const t = (e && e.type) || "unknown";
-  const map = {
-    "peer-unavailable": "❌ This room doesn't exist on the server any more.<br>" +
-      "Almost always one of these:<br>" +
-      "• the code is from an <b>older session</b> (every reload makes a new one)<br>" +
-      "• your friend <b>refreshed or closed</b> their page<br>" +
-      "• they haven't pressed <b>Create room</b> yet<br>" +
-      "👉 Ask them to press Create room now and send you the fresh link.",
-    "network": "❌ Lost contact with the matchmaking server. Check your internet and try again.",
-    "server-error": "❌ The free matchmaking server is having a moment. Wait ~20 seconds and retry.",
-    "unavailable-id": "⚠️ That room code is already taken — creating a new one…",
-    "browser-incompatible": "❌ This browser can't do peer-to-peer play. Try Chrome, Edge or Safari.",
-    "webrtc": "❌ The direct connection failed. If you're on school/work WiFi it may be blocking it — try a phone hotspot.",
-    "disconnected": "⚠️ Disconnected from the server — reconnecting…"
-  };
-  return map[t] || ("❌ Connection problem ("+t+"). Ask your friend to create a fresh room.");
-}
-function shKeepAlive(peer){
-  // the free broker drops idle/background tabs — reconnect instead of silently losing the room
-  peer.on("disconnected", ()=>{
-    shNetMsg("⚠️ Reconnecting to the server…", "#F4A825");
-    setTimeout(()=>{ try{ peer.reconnect(); }catch(e){} }, 800);
-  });
-  if(NET.aliveTimer) clearInterval(NET.aliveTimer);
-  NET.aliveTimer = setInterval(()=>{
-    if(peer.destroyed){ clearInterval(NET.aliveTimer); return; }
-    if(peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
-  }, 5000);
-}
-function shWire(c, asHost){
-  NET.conn = c;
-  if(asHost){
-    // the guest's "join" can get lost while ICE settles — start the game anyway after a moment
-    c.on("open", ()=>{
-      shNetMsg("🤝 Friend connected — starting…", "#7CE07C");
-      if(NET.hostStart) clearTimeout(NET.hostStart);
-      NET.hostStart = setTimeout(()=>{
-        if(!NET.active){
-          NET.active = true; NET.role = "host";
-          shBegin();
-          try{ c.send({t:"init", walls:SH.walls, hostSel:SH.sel}); }catch(e){}
-          shNetMsg("✅ Playing together!", "#7CE07C");
-        }
-      }, 2500);
-    });
-  } else {
-    // guest: if the world never arrives, ask again
-    NET.joinTries = 0;
-    if(NET.joinRetry) clearInterval(NET.joinRetry);
-    NET.joinRetry = setInterval(()=>{
-      if(NET.active || NET.joinTries++ > 4){ clearInterval(NET.joinRetry); NET.joinRetry = null; return; }
-      try{ c.send({t:"join", sel:SH.sel}); }catch(e){}
-    }, 1500);
-  }
-  c.on("data", d=>{
-    if(!d || !d.t) return;
-    if(NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer = null; }
-    if(d.t==="join"){                       // host: a friend arrived
-      if(NET.hostStart){ clearTimeout(NET.hostStart); NET.hostStart = null; }
-      NET.mateSel = d.sel|0;
-      if(!NET.active){ NET.active = true; NET.role = "host"; shBegin(); }
-      else if(SH.p2) SH.p2.sel = NET.mateSel;      // they re-sent join — just sync the pilot
-      shNetMsg("✅ Playing together!", "#7CE07C");
-      try{ c.send({t:"init", walls:SH.walls, hostSel:SH.sel}); }catch(e){}
-    }
-    else if(d.t==="init"){                  // guest: receive map + host pilot
-      if(NET.joinRetry){ clearInterval(NET.joinRetry); NET.joinRetry = null; }
-      NET.mateSel = d.hostSel|0;
-      if(!NET.active){ NET.active = true; NET.role = "guest"; shBegin(); }
-      SH.walls = d.walls || SH.walls;
-      shNetMsg("✅ Playing together!", "#7CE07C");
-    }
-    else if(d.t==="in" && NET.role==="host" && SH.p2){   // host: apply mate input
-      SH.p2.keys = d.k || {};
-      SH.p2.aim = d.a || 0;
-      SH.p2.mouseDown = !!d.f;
-      if(d.u) shUlt(SH.p2);
-    }
-    else if(d.t==="s" && NET.role==="guest"){            // guest: render host's world
-      shApplySnap(d);
-    }
-  });
-  c.on("close", ()=>{
-    shNetMsg("⚠️ Your friend dropped out. They can re-open the same link to jump back in.", "#F4A825");
-    NET.conn = null;
-  });
-  c.on("error", ()=>{});
-}
-function shHost(){
-  shLoadPeer(()=>{
-    if(NET.peer){ try{ NET.peer.destroy(); }catch(e){} }
-    NET.roomId = shRoomCode();
-    NET.peer = new Peer(NET.roomId, {config: SH_ICE, debug: 0});
-    shKeepAlive(NET.peer);
-    NET.peer.on("open", id=>{
-      const local = location.protocol === "file:";
-      const url = local ? id : (location.origin + location.pathname + "?room=" + id);
-      const box = document.getElementById("sh-linkbox");
-      const inp = document.getElementById("sh-link");
-      if(inp) inp.value = url;
-      if(box) box.classList.remove("hidden");
-      NET.roomLive = true;
-      if(local){
-        shNetMsg("🎮 Room code: <b style='font-size:19px; color:#F4A825; letter-spacing:1px;'>"+id+"</b><br>" +
-          "You're running the game from a local file, so a web link won't work for your friend. Instead: send them <b>this same .html file</b> plus the code above — they open their copy, paste the code into “Join with a room code”, and you're playing together.<br>" +
-          "<span style='color:#6E6580;'>(Put the file on a free host like GitHub Pages or Netlify and the Create-room button will hand you a real shareable link instead.)</span>", "#F4A825");
-      } else {
-        shNetMsg("🟢 <b>Room is live</b> — send this link to your friend. The game starts the second they join.<br>" +
-          "<span style='color:#6E6580;'>Keep this page open and don't reload it — reloading makes a brand-new room code.</span>", "#F4A825");
-      }
-    });
-    NET.peer.on("connection", c=>{ shNetMsg("🤝 A friend is connecting…", "#7CE07C"); shWire(c, true); });
-    NET.peer.on("error", e=>{
-      if(e && e.type === "unavailable-id"){ shNetMsg("⚠️ Code collision — making a new room…", "#F4A825"); setTimeout(shHost, 400); return; }
-      shNetMsg(shErrText(e), "#E85D4A");
-    });
-  });
-}
-function shJoin(room, attempt){
-  attempt = attempt || 1;
-  shLoadPeer(()=>{
-    shNetMsg("⏳ Connecting to room <b>"+room+"</b>… (try "+attempt+" of 3)");
-    if(NET.peer){ try{ NET.peer.destroy(); }catch(e){} }
-    NET.peer = new Peer({config: SH_ICE, debug: 0});
-    shKeepAlive(NET.peer);
-    const retry = (e)=>{
-      if(NET.active) return;
-      if(attempt < 3 && (!e || e.type !== "peer-unavailable")){
-        setTimeout(()=>shJoin(room, attempt+1), 1200);           // transient hiccup — try again
-      } else if(attempt < 3 && e && e.type === "peer-unavailable"){
-        setTimeout(()=>shJoin(room, attempt+1), 2500);           // host may still be opening the room
-      } else {
-        shNetMsg(shErrText(e), "#E85D4A");
-      }
-    };
-    NET.peer.on("open", ()=>{
-      const c = NET.peer.connect(room, {reliable:true});   // reliable: the handshake must not get lost
-      NET.joinTimer = setTimeout(()=>{ if(!NET.active) retry({type:"timeout"}); }, 8000);
-      c.on("open", ()=>{
-        if(NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer = null; }
-        shWire(c, false); c.send({t:"join", sel:SH.sel});
-        shNetMsg("🤝 Connected — starting the game…", "#7CE07C");
-      });
-      c.on("error", e=>retry(e));
-    });
-    NET.peer.on("error", e=>retry(e));
-  });
-}
-function shJoinCode(){
-  const el = document.getElementById("sh-code");
-  const code = (el && el.value || "").trim().toLowerCase()
-                 .replace(/^.*[?&]room=/, "").replace(/[^a-z0-9]/g, "");
-  if(!code){ shNetMsg("Type the room code your friend sent you (something like <b>sqhg5b55</b>).", "#F4A825"); return; }
-  shJoin(code);
-}
-function shCopyLink(){
-  const inp = document.getElementById("sh-link");
-  if(inp) navigator.clipboard.writeText(inp.value).then(()=>shNetMsg(
-    location.protocol==="file:"
-      ? "📋 Room code copied — send it to your friend along with this .html file."
-      : "📋 Link copied — send it to your friend!", "#7CE07C"));
-}
-// host -> guest world snapshot
-function shSendSnap(now){
-  if(!NET.conn || NET.role!=="host" || now-NET.lastSend < 50) return;
-  NET.lastSend = now;
-  const P = q=>[Math.round(q.x),Math.round(q.y),Math.round(q.hp),+q.aim.toFixed(2),q.moving?1:0,
-                q.inv>0?1:0,q.shield>0?1:0,q.down?1:0,Math.round(q.rev),Math.round(q.charge),q.sel,q.orbit>0?1:0];
-  try{
-    NET.conn.send({t:"s",
-      sc:SH.score, ov:SH.over?1:0, up:Math.max(0,SH.upg-now), tm:Math.round(SH.runT||0),
-      p:[P(SH.p), P(SH.p2)],
-      e:SH.enemies.map(e=>[Math.round(e.x),Math.round(e.y),ETY.indexOf(e.type),Math.round(e.r),Math.round(e.hp),Math.round(e.maxhp),e.frozen>0?1:0,
-                           e.st==="wind"?1:(e.st==="dash"?2:0), Math.round(e.dvx||0), Math.round(e.dvy||0)]),
-      b:SH.bullets.map(b=>[Math.round(b.x),Math.round(b.y),+b.vx.toFixed(1),+b.vy.toFixed(1),GUNK.indexOf(b.kind),b.up?1:0]),
-      eb:SH.ebullets.map(b=>[Math.round(b.x),Math.round(b.y)]),
-      su:SH.supplies.map(x=>[Math.round(x.x),Math.round(x.y),SUPK.indexOf(x.kind)])
-    });
-  }catch(err){}
-}
-function shApplySnap(d){
-  const load = (q,a)=>{ if(!q||!a) return;
-    q.x=a[0]; q.y=a[1]; q.hp=a[2]; q.aim=a[3]; q.moving=!!a[4];
-    q.inv=a[5]?6:0; q.shield=a[6]?6:0; q.down=!!a[7]; q.rev=a[8]; q.charge=a[9]; q.sel=a[10]; q.orbit=a[11]?6:0; };
-  load(SH.p, d.p[0]); load(SH.p2, d.p[1]);
-  SH.score = d.sc; SH.over = !!d.ov; SH.upg = performance.now() + (d.up||0);
-  if(typeof d.tm === "number"){ SH.runT = d.tm; SH.time = d.tm; }
-  SH.enemies = (d.e||[]).map((a,i)=>({x:a[0],y:a[1],type:ETY[a[2]],r:a[3],hp:a[4],maxhp:a[5],frozen:a[6]?6:0,wob:i*0.7,dead:false,
-                                      st:(a[7]===1?"wind":a[7]===2?"dash":"stalk"), dvx:a[8]||0, dvy:a[9]||0}));
-  SH.bullets = (d.b||[]).map(a=>({x:a[0],y:a[1],vx:a[2],vy:a[3],kind:GUNK[a[4]],up:!!a[5],life:9}));
-  SH.ebullets = (d.eb||[]).map(a=>({x:a[0],y:a[1],life:9}));
-  SH.supplies = (d.su||[]).map((a,i)=>({x:a[0],y:a[1],kind:SUPK[a[2]],bob:i}));
-}
-// guest -> host input
-function shSendInput(now){
-  if(!NET.conn || NET.role!=="guest" || now-NET.lastSend < 40) return;
-  NET.lastSend = now;
-  const me = SH.p2;
-  const aim = Math.atan2(SH.mouse.sy + SH.cam.y - me.y, SH.mouse.sx + SH.cam.x - me.x);
-  try{ NET.conn.send({t:"in", k:{left:!!SH.keys.left,right:!!SH.keys.right,up:!!SH.keys.up,down:!!SH.keys.down},
-                      a:aim, f:!!SH.mouse.down, u:NET.ultPulse}); }catch(err){}
-  NET.ultPulse = false;
-}
-
 // ===== crisp rendering (high-DPI backing store) =====
 function shResize(){
   const cv = document.getElementById("sh-canvas");
@@ -1391,14 +1082,6 @@ document.addEventListener("fullscreenchange", ()=>{
   setTimeout(shResize, 300);
 });
 
-// join-by-link: ?room=xxxx
-(function(){
-  try{
-    const room = new URLSearchParams(location.search).get("room");
-    if(room) NET.pendingRoom = room;
-  }catch(e){}
-})();
-
 // ===== character select cards =====
 function shRenderSelect(){
   const grid = document.getElementById("sh-grid");
@@ -1428,12 +1111,6 @@ function shRenderSelect(){
     g.clearRect(0,0,90,100);
     shDrawChar(g, i, 45, 62, 2.6, -0.5, false, i*1.3, {});
   });
-  // invited by a friend? swap the buttons over to "join"
-  const nb = document.getElementById("sh-netbtns");
-  if(nb && NET.pendingRoom && !NET.active){
-    nb.innerHTML = '<button class="btn teal" style="font-size:17px;" onclick="shJoin(NET.pendingRoom)">🚀 Join room ' + NET.pendingRoom + '</button>';
-    shNetMsg("🔗 You've been invited! Pick your pilot above, then hit Join. <span style='color:#6E6580;'>(Your friend needs to keep their page open.)</span>", "#F4A825");
-  }
   // ranking board: best score per pilot
   const rk = document.getElementById("sh-ranks");
   if(rk){
@@ -1461,7 +1138,7 @@ function shRenderSelect(){
 // ===== controls =====
 const SH_KEYMAP = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down", a:"left", d:"right", w:"up", s:"down"};
 document.addEventListener("keydown", e=>{
-  if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;   // let people type the room code
+  if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
   if(e.key===" "){ shUlt(); e.preventDefault(); return; }
   const d = SH_KEYMAP[e.key]; if(d && SH.keys){ SH.keys[d]=true; e.preventDefault(); }
 });
